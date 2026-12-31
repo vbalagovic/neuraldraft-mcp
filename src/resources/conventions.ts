@@ -59,6 +59,31 @@ const res = await fetch(\`https://api.neuraldraft.io/v1/images/\${key}\`, {
 const { url } = await res.json();
 \`\`\`
 
+## Forms (contact, newsletter)
+
+Public forms post straight to the API with the project id, no key in the browser:
+\`POST /v1/contact-forms?project_id=<id>\` (\`email\`, \`subject\`, \`message\`, \`data\`) and
+\`POST /v1/newsletters/subscribe?project_id=<id>\` (\`email\`, \`lang\`, \`source\`).
+Always send the two spam fields the server checks:
+
+- \`_hp\`: a honeypot input people never see (hide it with CSS, \`tabindex="-1"\`,
+  \`autocomplete="off"\`, \`aria-hidden\` wrapper; not \`type="hidden"\`). Send its value, normally "".
+- \`_t\`: \`Date.now()\` taken when the form renders. Submissions within ~2 s are bots.
+
+\`\`\`ts
+await fetch(\`https://api.neuraldraft.io/v1/contact-forms?project_id=\${PROJECT_ID}\`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email, subject, message, data: { name }, _hp: honeypot.value, _t: renderedAt }),
+});
+\`\`\`
+
+The server also refuses test/undeliverable email domains, empty or "test"-only messages,
+posts from websites that aren't the project's, and bursts per project and per email. Spam
+gets the same 201 answer (bots learn nothing) but the owner isn't emailed; it is kept aside,
+hidden from lists (\`GET /v1/contact-forms?spam=true\` shows it). Run calls from the site's
+own origin (add other sites under allowed websites) so the origin check passes.
+
 ## Registering what you generated
 
 After you emit a section, call the \`register_component\` tool with the
