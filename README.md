@@ -7,6 +7,8 @@
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-io.github.vbalagovic%2Fneuraldraft--mcp-7c3aed.svg)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.vbalagovic/neuraldraft-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Docs](https://img.shields.io/badge/docs-docs.neuraldraft.io-0f172a.svg)](https://docs.neuraldraft.io/mcp/overview)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vbalagovic-neuraldraft-mcp-469b02a7/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vbalagovic-neuraldraft-mcp-469b02a7)
+
 
 `@neuraldraft/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server (stdio, MIT) for [Neural Draft](https://neuraldraft.io). Add it to Claude Code, Cursor, Codex or VS Code with a workspace API key, and while your assistant builds a client's site it can:
 
